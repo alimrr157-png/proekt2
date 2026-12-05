@@ -1,0 +1,669 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #1cb855;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Фон города на весь экран без растягивания */
+.city-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -2;
+}
+
+/* Тёмный слой поверх города, чтобы текст хорошо читался */
+.city-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.72);
+  z-index: -1;
+}
+
+.page {
+  width: min(1140px, 92%);
+  margin: 0 auto;
+  padding: 60px 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.header h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+/* Три карточки в ряд */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: rgba(20, 23, 34, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #2ecc71;
+}
+
+/* Жёсткая рамка под картинку — любой размер из Google сядет ровно */
+.card-img {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #11131a;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center; /* чтобы не резало головы персонажей */
+  display: block;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.card-body p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+.gallery-section {
+  margin-top: 64px;
+}
+
+.wide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.wide-card {
+  width: 100%;
+  height: 310px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #11131a;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.wide-card:hover {
+  transform: translateY(-5px);
+  border-color: #2ecc71;
+}
+
+.wide-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 7, 12, 0.9);
+  display: none;
+  place-items: center;
+  padding: 24px;
+  z-index: 100;
+}
+
+.lightbox.open {
+  display: grid;
+}
+
+.lightbox img {
+  max-width: min(1100px, 94vw);
+  max-height: 86vh;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+@media (max-width: 860px) {
+  .wide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide-card {
+    height: 240px;
+  }
+}
+.video-section {
+  margin-top: 64px;
+}
+
+.video-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #11131a;
+}
+
+.video-box video,
+.video-box iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+
+.video-section {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+.video-box video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+
+.secondary-section {
+  margin-top: 56px;
+  padding: 0 20px 40px;
+}
+
+.section-title {
+  margin-bottom: 24px;
+  font-size: 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.secondary-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.secondary-cards .card {
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.secondary-cards .card:hover {
+  transform: translateY(-6px);
+}
+
+.secondary-cards .card-media {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+}
+
+.secondary-cards .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.secondary-cards .card-body {
+  padding: 16px;
+  flex: 1;
+}
+
+.secondary-cards .card-body h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.role-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.secondary-cards .card-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+@media (max-width: 1100px) {
+  .secondary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .secondary-cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* Растягиваем секции на всю ширину экрана (поверх любых flex/grid родителя) */
+.secondary-section,
+.gallery-section {
+  width: 100% !important;
+  max-width: 1440px;
+  margin: 60px auto 0 !important;
+  padding: 0 40px 50px !important;
+  box-sizing: border-box;
+  flex: 0 0 100% !important;
+  grid-column: 1 / -1 !important;
+  display: block !important;
+}
+
+/* Заголовки в стиле Rockstar Games */
+.secondary-section .section-title,
+.gallery-section .section-title {
+  font-size: 32px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin-bottom: 28px;
+  padding-left: 16px;
+  border-left: 5px solid #f59e0b; /* фирменный золотой/оранжевый акцент GTA */
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+}
+
+/* Сетка второстепенных персонажей: 3 в ряд на весь экран */
+.secondary-cards {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+/* Сетка нижней галереи: 4 в ряд на весь экран */
+.gallery-cards {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+/* Стиль карточек в духе Rockstar (тёмное стекло + подсветка при наведении) */
+.secondary-cards .card,
+.gallery-cards .card {
+  width: 100% !important;
+  min-width: 0;
+  background: rgba(15, 18, 24, 0.82) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.secondary-cards .card:hover,
+.gallery-cards .card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: #f59e0b !important;
+  box-shadow: 0 20px 45px rgba(245, 158, 11, 0.25);
+}
+
+/* Картинки в карточках */
+.secondary-cards .card-media {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #0b0d11;
+}
+
+.gallery-cards .card-media {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.secondary-cards .card-media img,
+.gallery-cards .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.secondary-cards .card:hover .card-media img,
+.gallery-cards .card:hover .card-media img {
+  transform: scale(1.06);
+}
+
+/* Текст внутри карточек */
+.secondary-cards .card-body,
+.gallery-cards .card-body {
+  padding: 20px !important;
+  color: #f3f4f6;
+  flex: 1;
+}
+
+.secondary-cards .card-body h3,
+.gallery-cards .card-body h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.role-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16);
+  border-radius: 6px;
+}
+
+.secondary-cards .card-body p,
+.gallery-cards .card-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d1d5db;
+}
+
+/* Адаптив под планшеты и телефоны */
+@media (max-width: 1100px) {
+  .secondary-cards,
+  .gallery-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .secondary-section,
+  .gallery-section {
+    padding: 0 16px 40px !important;
+  }
+
+  .secondary-cards,
+  .gallery-cards {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* Большая кинематографичная сетка для галереи (Bento / Rockstar Showcase) */
+.gallery-section {
+  max-width: 1520px !important;
+  margin-top: 64px !important;
+}
+
+.gallery-cards {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-auto-rows: 420px !important; /* большая высота рамок */
+  gap: 24px !important;
+}
+
+/* 1-я и 4-я карточки растягиваются на 2 колонки — получаются огромные широкоформатные кадры */
+.gallery-cards .card:nth-child(1),
+.gallery-cards .card:nth-child(4) {
+  grid-column: span 2 !important;
+}
+
+/* Сама рамка: вся площадь под картинку */
+.gallery-cards .card {
+  position: relative !important;
+  height: 100% !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: #0d1015 !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+}
+
+.gallery-cards .card-media {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.gallery-cards .card-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  transition: transform 0.5s ease !important;
+}
+
+.gallery-cards .card:hover .card-media img {
+  transform: scale(1.07) !important;
+}
+
+/* Текст поверх картинки снизу с мягким затемнением */
+.gallery-cards .card-body {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 2 !important;
+  padding: 60px 26px 24px !important;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.95) 15%, rgba(8, 10, 14, 0.55) 60%, transparent 100%) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.gallery-cards .card-body h3 {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.gallery-cards .card-body p {
+  font-size: 15px !important;
+  color: #e5e7eb !important;
+  max-width: 90%;
+}
+
+
+@media (max-width: 1024px) {
+  .gallery-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-auto-rows: 360px !important;
+  }
+
+  .gallery-cards .card:nth-child(1),
+  .gallery-cards .card:nth-child(4) {
+    grid-column: span 2 !important;
+  }
+}
+
+@media (max-width: 650px) {
+  .gallery-cards {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 300px !important;
+  }
+
+  .gallery-cards .card:nth-child(1),
+  .gallery-cards .card:nth-child(4) {
+    grid-column: span 1 !important;
+  }
+}
+
+/* Аккуратная панель только с кнопкой справа сверху */
+.top-auth-bar {
+  position: fixed;
+  top: 20px;
+  right: 28px;
+  z-index: 900;
+}
+
+.register-open-btn {
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #111;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.6);
+}
+
+/* Всплывающее окно поверх всего сайта */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-box {
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  padding: 32px 28px;
+  background: #12151c;
+  color: #fff;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+}
+
+.modal-box h2 {
+  margin: 0 0 22px;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #fbbf24;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.register-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.register-form input:focus {
+  border-color: #fbbf24;
+}
+
+.register-submit-btn {
+  margin-top: 6px;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #111;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.register-submit-btn:hover {
+  transform: translateY(-2px);
+}
